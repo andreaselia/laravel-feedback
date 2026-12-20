@@ -49,7 +49,6 @@ class FeedbackServiceProvider extends ServiceProvider
     protected function routeConfig(): array
     {
         return [
-            'namespace' => 'AndreasElia\Feedback\Http\Controllers',
             'prefix' => config('feedback.prefix'),
             'middleware' => config('feedback.middleware'),
         ];
