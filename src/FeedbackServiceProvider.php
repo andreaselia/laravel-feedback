@@ -10,8 +10,6 @@ class FeedbackServiceProvider extends ServiceProvider
 {
     /**
      * Bootstrap any package services.
-     *
-     * @return void
      */
     public function boot(): void
     {
@@ -27,22 +25,22 @@ class FeedbackServiceProvider extends ServiceProvider
         }
 
         // Migrations
-        $this->loadMigrationsFrom(__DIR__ . '/../database/migrations');
+        $this->loadMigrationsFrom(__DIR__.'/../database/migrations');
 
         // Routes
         Route::group($this->routeConfig(), function () {
-            $this->loadRoutesFrom(__DIR__ . '/../routes/web.php');
+            $this->loadRoutesFrom(__DIR__.'/../routes/web.php');
         });
 
         // Views
-        $this->loadViewsFrom(__DIR__ . '/../resources/views', 'feedback');
+        $this->loadViewsFrom(__DIR__.'/../resources/views', 'feedback');
 
         // Blade Directives
         Blade::directive('feedbackStyles', function ($expression) {
             return '<link href="'.asset('vendor/feedback/css/app.css').'" rel="stylesheet">';
         });
         Blade::directive('feedbackScripts', function ($expression) {
-            return  '<script src="'.asset('vendor/feedback/js/app.js').'" defer></script>';
+            return '<script src="'.asset('vendor/feedback/js/app.js').'" defer></script>';
         });
     }
 
@@ -56,8 +54,6 @@ class FeedbackServiceProvider extends ServiceProvider
 
     /**
      * Register any application services.
-     *
-     * @return void
      */
     public function register(): void
     {
