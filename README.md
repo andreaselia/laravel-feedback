@@ -4,6 +4,8 @@
 
 Easily collect page view feedback with a beautifully simple to use dashboard.
 
+The package supports Laravel 12 and 13 on PHP 8.3 or newer.
+
 ![Laravel Feedback Dashboard](/screenshot.png?raw=true "Laravel Feedback Dashboard")
 
 ## Installation
