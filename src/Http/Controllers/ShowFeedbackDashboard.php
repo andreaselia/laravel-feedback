@@ -2,11 +2,11 @@
 
 namespace AndreasElia\Feedback\Http\Controllers;
 
-use Illuminate\View\View;
+use AndreasElia\Feedback\Models\Feedback;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Collection;
-use AndreasElia\Feedback\Models\Feedback;
+use Illuminate\View\View;
 
 class ShowFeedbackDashboard extends Controller
 {

@@ -2,9 +2,9 @@
 
 namespace AndreasElia\Feedback\Http\Controllers;
 
-use Illuminate\Routing\Controller;
-use AndreasElia\Feedback\Models\Feedback;
 use AndreasElia\Feedback\Http\Requests\FeedbackRequest;
+use AndreasElia\Feedback\Models\Feedback;
+use Illuminate\Routing\Controller;
 
 class StoreFeedbackSubmission extends Controller
 {
