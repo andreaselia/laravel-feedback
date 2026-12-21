@@ -46,7 +46,7 @@ Caused by: `,Xa=Symbol("causeStack");function Cy(e,t){const n=y.hasOwnProp(e,Xa)
 `+r},"")))},BA=function(e){return function(t){return Ae(t.href?Ae(va(t.href),os(_a),bt(ig)):Qe(Array.from(t.cssRules).map(function(n){return n.cssText}).join(`
 `)),bt(cg(t.href||e)))}},jA=function(e,t){return Ae(Array.from(e),aA(MA),Fn(BA(t)),Fn(vi(sg(""))(Qs)),Sa)},UA=function(e){return Ae(jA(e.parentWindow.document.styleSheets,e.parentWindow.window.location.href),yt(function(t){var n,r;try{for(var s=LA(Ae(t,Fn(Il))),i=s.next();!i.done;i=s.next()){var o=i.value,a=e.parentWindow.document.createElement("style");a.appendChild(e.parentWindow.document.createTextNode(o)),e.tree.head.appendChild(a)}}catch(c){n={error:c}}finally{try{i&&!i.done&&(r=s.return)&&r.call(s)}finally{if(n)throw n.error}}var l=Ae(t,Fn(Ll),_i);return Ar(e)(l)}))},HA=function(e){return Ae(Array.from(e.tree.html.querySelectorAll("img")),Fn(function(t){return Ae(va(t.src),os(_a),bt(og),bt(ag),yt(function(n){return t.src=n,n}),vi(No)(ya))}),Sa,yt(xA(e)))},VA=function(e){return Ae(HA(e),bt(function(t){return Ae(UA(Il(t)),yt(function(n){return Ar(Il(n))(_i([Ll(t),Ll(n)]))}))}))},WA={ignore:[]},qA=function(e){return Object.assign({},WA,e)},KA=function(e,t){return Ae(CA(e),Zm,yt(bA(t.ignore)),bt(VA))},zA=function(e,t){return Ae(KA(e,t),bt(function(n){var r=n.value,s=n.errors;return Ae(FA(r),yt(function(i){return Ar(i)(s)}))}))},JA=function(e){return function(t,n){return n===void 0&&(n={}),new Promise(function(r,s){return Ae(e(t,qA(n)),qm(function(i){return s(i.error)})(r))})}},GA=JA(zA);const fg=document.createElement("div");fg.id="feedback";document.body.appendChild(fg);bo({data(){return{form:{type:"",text:"",screenshot:""},errors:"",showFeedback:!1,submitted:!1}},template:`
     <div data-html2canvas-ignore>
-      <div class="w-full shadow bg-white p-5 fixed top-0 sm:top-auto sm:right-5 sm:bottom-20 sm:max-w-sm sm:rounded-lg" v-if="showFeedback">
+      <div class="w-full shadow-sm bg-white p-5 fixed top-0 sm:top-auto sm:right-5 sm:bottom-20 sm:max-w-sm sm:rounded-lg" v-if="showFeedback">
         <div v-if="submitted">
           <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-green-100">
             <svg class="h-6 w-6 text-green-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
@@ -57,14 +57,14 @@ Caused by: `,Xa=Symbol("causeStack");function Cy(e,t){const n=y.hasOwnProp(e,Xa)
             <h3 class="text-lg leading-6 font-medium text-gray-900" id="modal-headline">
               Feedback Received
             </h3>
-            <button type="button" @click="reset" class="mt-5 w-full px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+            <button type="button" @click="reset" class="mt-5 w-full px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-xs text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
               Done
             </button>
           </div>
         </div>
         <form @submit.prevent="submit" class="flex flex-col space-y-5" v-else>
           <div>
-            <select v-model="form.type" class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
+            <select v-model="form.type" class="block w-full rounded-md border-gray-300 shadow-xs focus:border-indigo-300 focus:ring-3 focus:ring-indigo-200/50">
               <option value="" disabled>Select Type</option>
               <option value="idea">Idea</option>
               <option value="feedback">Feedback</option>
@@ -73,24 +73,24 @@ Caused by: `,Xa=Symbol("causeStack");function Cy(e,t){const n=y.hasOwnProp(e,Xa)
             <div class="mt-2 text-sm text-red-600" v-if="errors['type']">{{ errors['type'][0] }}</div>
           </div>
           <div>
-            <textarea v-model="form.text" class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50" rows="3" placeholder="Enter some feedback..."></textarea>
+            <textarea v-model="form.text" class="block w-full rounded-md border-gray-300 shadow-xs focus:border-indigo-300 focus:ring-3 focus:ring-indigo-200/50" rows="3" placeholder="Enter some feedback..."></textarea>
             <div class="mt-2 text-sm text-red-600" v-if="errors['text']">{{ errors['text'][0] }}</div>
           </div>
           <div class="flex flex-col space-y-5 sm:flex-row sm:space-x-2 sm:space-y-0">
-            <button type="button" @click="takeScreenshot" class="flex-1 px-4 py-2 border border-transparent text-sm font-medium rounded-md text-indigo-700 bg-indigo-100 hover:bg-indigo-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" v-if="!form.screenshot">
+            <button type="button" @click="takeScreenshot" class="flex-1 px-4 py-2 border border-transparent text-sm font-medium rounded-md text-indigo-700 bg-indigo-100 hover:bg-indigo-200 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" v-if="!form.screenshot">
               Take Screenshot
             </button>
-            <button type="button" @click="removeScreenshot" class="flex-1 px-4 py-2 border border-transparent text-sm font-medium rounded-md text-red-700 bg-red-100 hover:bg-red-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500" v-else>
+            <button type="button" @click="removeScreenshot" class="flex-1 px-4 py-2 border border-transparent text-sm font-medium rounded-md text-red-700 bg-red-100 hover:bg-red-200 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-red-500" v-else>
               Remove Screenshot
             </button>
-            <button type="submit" class="flex-1 px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+            <button type="submit" class="flex-1 px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-xs text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
               Send Feedback
             </button>
           </div>
         </form>
       </div>
 
-      <button type="button" class="fixed bottom-5 right-5 px-6 py-3 border border-gray-300 shadow-sm text-base font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" @click="showFeedback = !showFeedback">
+      <button type="button" class="fixed bottom-5 right-5 px-6 py-3 border border-gray-300 shadow-xs text-base font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" @click="showFeedback = !showFeedback">
           Feedback
       </button>
     </div>

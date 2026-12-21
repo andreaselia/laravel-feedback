@@ -1,9 +1,11 @@
+import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
 
 // Builds the widget and stylesheet to fixed paths under public/, which the
 // service provider publishes to public/vendor/feedback and the Blade
 // directives reference directly.
 export default defineConfig({
+    plugins: [tailwindcss()],
     // public/ is the build output, not a directory of static files to copy.
     publicDir: false,
     resolve: {
