@@ -16,7 +16,7 @@ Install the package:
 composer require andreaselia/feedback
 ```
 
-Publish the config file and assets:
+Publish the config file, assets and views:
 
 ```bash
 php artisan vendor:publish --provider="AndreasElia\Feedback\FeedbackServiceProvider"
@@ -28,11 +28,20 @@ Don't forget to run the migrations:
 php artisan migrate
 ```
 
-Publish the public assets:
+To publish only the compiled assets, or only the views:
 
 ```bash
 php artisan vendor:publish --tag=feedback-assets
+php artisan vendor:publish --tag=feedback-views
 ```
+
+When you update the package, publish the assets again so the compiled CSS and JavaScript match the views:
+
+```bash
+php artisan vendor:publish --tag=feedback-assets --force
+```
+
+Applications created on Laravel 8.6 or later do this on their own: their `composer.json` runs `vendor:publish --tag=laravel-assets --force` after every `composer update`, and the package tags its assets with `laravel-assets`. Published views are never overwritten automatically.
 
 Add the following blade directives to the `<head>` section of the template you'd like the feedback widget to show up on:
 

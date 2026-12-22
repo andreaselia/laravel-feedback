@@ -20,8 +20,11 @@ class FeedbackServiceProvider extends ServiceProvider
 
             $this->publishes([
                 __DIR__.'/../public/' => public_path('vendor/feedback'),
+            ], ['feedback-assets', 'laravel-assets']);
+
+            $this->publishes([
                 __DIR__.'/../resources/views' => resource_path('views/vendor/feedback'),
-            ], 'feedback-assets');
+            ], 'feedback-views');
         }
 
         // Migrations
